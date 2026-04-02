@@ -1,10 +1,11 @@
-import type { MenuItem, OrderItem } from "../types"
+import type { OrderItem } from "../types"
+import type { OrderActions } from "../reducers/order-reducer"
 
 type OrderContentProps = {
     order: OrderItem[],
-    removeItem: (id: MenuItem['id']) => void
+    dispatch: React.ActionDispatch<[action: OrderActions]>
 }
-export default function OrderContents({order, removeItem} : OrderContentProps){
+export default function OrderContents({order, dispatch} : OrderContentProps){
 
     return(
         <div>
@@ -24,7 +25,7 @@ export default function OrderContents({order, removeItem} : OrderContentProps){
                                 </p>
                             </div>
                             <button className="bg-red-600 h-8 rounded-full w-8 text-white font-black"
-                                onClick={() => removeItem(item.id)}>
+                                onClick={() => dispatch({ type: 'remove-item', payload: {id: item.id}})}>
                                 X
                             </button>
                         </div>
